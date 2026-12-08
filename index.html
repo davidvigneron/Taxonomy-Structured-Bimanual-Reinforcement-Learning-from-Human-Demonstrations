@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taxonomy-Structured Bimanual RL – Supplementary Videos</title>
+<meta name="description" content="Supplementary videos of the master thesis Taxonomy-Structured Bimanual Reinforcement Learning from Human Demonstrations.">
+<style>
+  :root {
+    --ink: #002d4c; --muted: #4e6b80; --line: #d8e1e7; --bg: #ffffff; --panel: #f4f7f9;
+    --accent: #009682; --accent2: #0c537e; --tile: #000;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e6eef3; --muted: #9fb3c2; --line: #2a3a46; --bg: #0f1820; --panel: #16232d;
+            --accent: #2cc2ad; --accent2: #6fb3e0; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 17px/1.6 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 56px 20px 72px; }
+  header { margin-bottom: 40px; }
+  .kicker { color: var(--accent); font-weight: 600; font-size: 0.85rem; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
+  h1 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.2; margin: 0 0 14px; }
+  .byline { color: var(--muted); margin: 0; }
+  h2 { font-size: 1.45rem; margin: 56px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.1rem; margin: 30px 0 4px; }
+  p { margin: 0 0 12px; }
+  video { display: block; width: 100%; height: auto; background: var(--tile); border-radius: 8px; }
+  figure { margin: 14px 0 0; }
+  figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 8px; }
+  .ablation { display: grid; grid-template-columns: auto 1fr 1fr; gap: 10px 14px; align-items: center; margin-top: 18px; }
+  .ablation .col { text-align: center; font-weight: 600; }
+  .ablation .row { font-weight: 600; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; }
+  .ablation .cell figcaption { text-align: center; margin-top: 4px; }
+  @media (max-width: 720px) {
+    .ablation { grid-template-columns: 1fr; }
+    .ablation .col, .ablation .row, .ablation .corner { display: none; }
+    .ablation .cell figcaption b { display: inline; }
+  }
+  .ablation .cell figcaption b { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="kicker">Master thesis · supplementary videos</p>
+    <h1>Taxonomy-Structured Bimanual Reinforcement Learning from Human Demonstrations</h1>
+    <p class="byline">David Vigneron</p>
+    <p class="byline">Referee: Prof. Dr.-Ing. Tamim Asfour · Supervisors: Sebastian Rietsch, Andre Meixner</p>
+    <p class="byline">High Performance Humanoid Technologies Lab (H²T), Karlsruhe Institute of Technology (KIT), 2026</p>
+  </header>
+
+  <section>
+    <h2>The idea</h2>
+    <p>Two arms work together in different ways over one task: they move independently while reaching, and are tightly coupled while handling a shared object. We train reinforcement-learning policies for humanoid robots from human demonstrations, and let the bimanual manipulation taxonomy label of the current demonstration frame pick the action space the policy acts in: independent (each hand moves on its own), symmetric (both hands move about their midpoint) or asymmetric (the dominant hand moves relative to the non-dominant one).</p>
+  </section>
+
+  <section>
+    <h2>Real robot: ARMAR-6</h2>
+    <p>Policies trained in simulation, run on the real ARMAR-6. Six runs of each task, played side by side.</p>
+
+    <h3>Stir (asymmetric): the left hand holds the bowl, the right hand stirs</h3>
+    <figure>
+      <video src="videos/real_stir_grid.mp4" autoplay muted loop playsinline preload="metadata"></video>
+    </figure>
+
+    <h3>Scoop (symmetric): serving with a spoon and a fork held in one hand each</h3>
+    <figure>
+      <video src="videos/real_scoop_grid.mp4" autoplay muted loop playsinline preload="metadata"></video>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Simulation: ablation on the stirring task</h2>
+    <p>The same task trained four ways: the action space (per-arm, or switched by the taxonomy) crossed with the gate that decides when the demonstration advances (the pose of the utensil, or two keypoints on it: where it is held and where it acts). One evaluation episode of each policy.</p>
+    <div class="ablation">
+      <div class="corner"></div>
+      <div class="col">Pose gate</div>
+      <div class="col">Keypoint gate</div>
+
+      <div class="row">Per-arm</div>
+      <figure class="cell"><video src="videos/ablation_per_arm_pose_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
+        <figcaption><b>Per-arm · pose gate</b></figcaption></figure>
+      <figure class="cell"><video src="videos/ablation_per_arm_keypoint_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
+        <figcaption><b>Per-arm · keypoint gate</b></figcaption></figure>
+
+      <div class="row">Taxonomy</div>
+      <figure class="cell"><video src="videos/ablation_taxonomy_pose_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
+        <figcaption><b>Taxonomy · pose gate</b></figcaption></figure>
+      <figure class="cell"><video src="videos/ablation_taxonomy_keypoint_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
+        <figcaption><b>Taxonomy · keypoint gate</b></figcaption></figure>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
