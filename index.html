@@ -34,9 +34,9 @@
   .ablation .row { font-weight: 600; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; }
   .ablation .cell figcaption { text-align: center; margin-top: 4px; }
   @media (max-width: 720px) {
-    .ablation { grid-template-columns: 1fr; }
-    .ablation .col, .ablation .row, .ablation .corner { display: none; }
-    .ablation .cell figcaption b { display: inline; }
+    .ablation { gap: 6px 6px; }
+    .ablation .col, .ablation .row { font-size: 0.8rem; }
+    .ablation video { border-radius: 4px; }
   }
   .ablation .cell figcaption b { display: none; }
 </style>
@@ -46,9 +46,8 @@
   <header>
     <p class="kicker">Master thesis · supplementary videos</p>
     <h1>Taxonomy-Structured Bimanual Reinforcement Learning from Human Demonstrations</h1>
-    <p class="byline">David Vigneron</p>
+    <p class="byline">David Vigneron · High Performance Humanoid Technologies Lab (H²T), Karlsruhe Institute of Technology (KIT), 2026</p>
     <p class="byline">Referee: Prof. Dr.-Ing. Tamim Asfour · Supervisors: Sebastian Rietsch, Andre Meixner</p>
-    <p class="byline">High Performance Humanoid Technologies Lab (H²T), Karlsruhe Institute of Technology (KIT), 2026</p>
   </header>
 
   <section>
@@ -72,23 +71,42 @@
   </section>
 
   <section>
-    <h2>Simulation: ablation on the stirring task</h2>
-    <p>The same task trained four ways: the action space (per-arm, or switched by the taxonomy) crossed with the gate that decides when the demonstration advances (the pose of the utensil, or two keypoints on it: where it is held and where it acts). One evaluation episode of each policy.</p>
+    <h2>Simulation: ablation</h2>
+    <p>Per-arm or taxonomy action space, crossed with the gate that advances the demonstration (utensil pose or keypoints). One episode each.</p>
+
+    <h3>Stir, ARMAR-7</h3>
     <div class="ablation">
       <div class="corner"></div>
       <div class="col">Pose gate</div>
       <div class="col">Keypoint gate</div>
 
       <div class="row">Per-arm</div>
-      <figure class="cell"><video src="videos/ablation_per_arm_pose_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <figure class="cell"><video src="videos/stir_ablation_per_arm_pose_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
         <figcaption><b>Per-arm · pose gate</b></figcaption></figure>
-      <figure class="cell"><video src="videos/ablation_per_arm_keypoint_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <figure class="cell"><video src="videos/stir_ablation_per_arm_keypoint_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
         <figcaption><b>Per-arm · keypoint gate</b></figcaption></figure>
-
       <div class="row">Taxonomy</div>
-      <figure class="cell"><video src="videos/ablation_taxonomy_pose_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <figure class="cell"><video src="videos/stir_ablation_taxonomy_pose_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
         <figcaption><b>Taxonomy · pose gate</b></figcaption></figure>
-      <figure class="cell"><video src="videos/ablation_taxonomy_keypoint_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <figure class="cell"><video src="videos/stir_ablation_taxonomy_keypoint_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
+        <figcaption><b>Taxonomy · keypoint gate</b></figcaption></figure>
+    </div>
+
+    <h3>Scoop, floating hands of ARMAR-7</h3>
+    <div class="ablation">
+      <div class="corner"></div>
+      <div class="col">Pose gate</div>
+      <div class="col">Keypoint gate</div>
+
+      <div class="row">Per-arm</div>
+      <figure class="cell"><video src="videos/scoop_ablation_per_arm_pose_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
+        <figcaption><b>Per-arm · pose gate</b></figcaption></figure>
+      <figure class="cell"><video src="videos/scoop_ablation_per_arm_keypoint_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
+        <figcaption><b>Per-arm · keypoint gate</b></figcaption></figure>
+      <div class="row">Taxonomy</div>
+      <figure class="cell"><video src="videos/scoop_ablation_taxonomy_pose_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
+        <figcaption><b>Taxonomy · pose gate</b></figcaption></figure>
+      <figure class="cell"><video src="videos/scoop_ablation_taxonomy_keypoint_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
         <figcaption><b>Taxonomy · keypoint gate</b></figcaption></figure>
     </div>
   </section>
