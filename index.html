@@ -39,6 +39,7 @@
     .ablation video { border-radius: 4px; }
   }
   .ablation .cell figcaption b { display: none; }
+  video { cursor: pointer; }
 </style>
 </head>
 <body>
@@ -61,12 +62,12 @@
 
     <h3>Stir (asymmetric): the left hand holds the bowl, the right hand stirs</h3>
     <figure>
-      <video src="videos/real_stir_grid.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <video src="videos/real_stir_grid.mp4" poster="posters/real_stir_grid.jpg" muted loop playsinline preload="none"></video>
     </figure>
 
     <h3>Scoop (symmetric): serving with a spoon and a fork held in one hand each</h3>
     <figure>
-      <video src="videos/real_scoop_grid.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <video src="videos/real_scoop_grid.mp4" poster="posters/real_scoop_grid.jpg" muted loop playsinline preload="none"></video>
     </figure>
   </section>
 
@@ -81,14 +82,14 @@
       <div class="col">Keypoint gate</div>
 
       <div class="row">Per-arm</div>
-      <figure class="cell"><video src="videos/stir_ablation_per_arm_pose_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <figure class="cell"><video src="videos/stir_ablation_per_arm_pose_gate.mp4" poster="posters/stir_ablation_per_arm_pose_gate.jpg" muted loop playsinline preload="none"></video>
         <figcaption><b>Per-arm · pose gate</b></figcaption></figure>
-      <figure class="cell"><video src="videos/stir_ablation_per_arm_keypoint_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <figure class="cell"><video src="videos/stir_ablation_per_arm_keypoint_gate.mp4" poster="posters/stir_ablation_per_arm_keypoint_gate.jpg" muted loop playsinline preload="none"></video>
         <figcaption><b>Per-arm · keypoint gate</b></figcaption></figure>
       <div class="row">Taxonomy</div>
-      <figure class="cell"><video src="videos/stir_ablation_taxonomy_pose_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <figure class="cell"><video src="videos/stir_ablation_taxonomy_pose_gate.mp4" poster="posters/stir_ablation_taxonomy_pose_gate.jpg" muted loop playsinline preload="none"></video>
         <figcaption><b>Taxonomy · pose gate</b></figcaption></figure>
-      <figure class="cell"><video src="videos/stir_ablation_taxonomy_keypoint_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <figure class="cell"><video src="videos/stir_ablation_taxonomy_keypoint_gate.mp4" poster="posters/stir_ablation_taxonomy_keypoint_gate.jpg" muted loop playsinline preload="none"></video>
         <figcaption><b>Taxonomy · keypoint gate</b></figcaption></figure>
     </div>
 
@@ -99,18 +100,37 @@
       <div class="col">Keypoint gate</div>
 
       <div class="row">Per-arm</div>
-      <figure class="cell"><video src="videos/scoop_ablation_per_arm_pose_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <figure class="cell"><video src="videos/scoop_ablation_per_arm_pose_gate.mp4" poster="posters/scoop_ablation_per_arm_pose_gate.jpg" muted loop playsinline preload="none"></video>
         <figcaption><b>Per-arm · pose gate</b></figcaption></figure>
-      <figure class="cell"><video src="videos/scoop_ablation_per_arm_keypoint_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <figure class="cell"><video src="videos/scoop_ablation_per_arm_keypoint_gate.mp4" poster="posters/scoop_ablation_per_arm_keypoint_gate.jpg" muted loop playsinline preload="none"></video>
         <figcaption><b>Per-arm · keypoint gate</b></figcaption></figure>
       <div class="row">Taxonomy</div>
-      <figure class="cell"><video src="videos/scoop_ablation_taxonomy_pose_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <figure class="cell"><video src="videos/scoop_ablation_taxonomy_pose_gate.mp4" poster="posters/scoop_ablation_taxonomy_pose_gate.jpg" muted loop playsinline preload="none"></video>
         <figcaption><b>Taxonomy · pose gate</b></figcaption></figure>
-      <figure class="cell"><video src="videos/scoop_ablation_taxonomy_keypoint_gate.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <figure class="cell"><video src="videos/scoop_ablation_taxonomy_keypoint_gate.mp4" poster="posters/scoop_ablation_taxonomy_keypoint_gate.jpg" muted loop playsinline preload="none"></video>
         <figcaption><b>Taxonomy · keypoint gate</b></figcaption></figure>
     </div>
   </section>
 
 </main>
+<script>
+// play only the videos on screen (phones decode few videos at once); tap toggles play/pause
+(function () {
+  const videos = document.querySelectorAll("video");
+  const tryPlay = v => { const p = v.play(); if (p) p.catch(() => { v.controls = true; }); };
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      const v = e.target;
+      if (e.isIntersecting) { if (!v.dataset.paused) tryPlay(v); } else v.pause();
+    }
+  }, { threshold: 0.25 });
+  videos.forEach(v => {
+    io.observe(v);
+    v.addEventListener("click", () => {
+      if (v.paused) { delete v.dataset.paused; tryPlay(v); } else { v.dataset.paused = "1"; v.pause(); }
+    });
+  });
+})();
+</script>
 </body>
 </html>
