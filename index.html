@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taxonomy-Structured Bimanual RL – Supplementary Videos</title>
-<meta name="description" content="Supplementary videos of the master thesis Taxonomy-Structured Bimanual Reinforcement Learning from Human Demonstrations.">
+<title>Taxonomy-Structured Bimanual RL from Human Demonstrations</title>
+<meta name="description" content="Master thesis Taxonomy-Structured Bimanual Reinforcement Learning from Human Demonstrations.">
 <style>
   :root {
     --ink: #002d4c; --muted: #4e6b80; --line: #d8e1e7; --bg: #ffffff; --panel: #f4f7f9;
@@ -12,9 +12,15 @@
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --ink: #e6eef3; --muted: #9fb3c2; --line: #2a3a46; --bg: #0f1820; --panel: #16232d;
+    :root:not([data-theme="light"]) { --ink: #e6eef3; --muted: #9fb3c2; --line: #2a3a46; --bg: #0f1820; --panel: #16232d;
             --accent: #2cc2ad; --accent2: #6fb3e0; color-scheme: dark; }
   }
+  :root[data-theme="dark"] { --ink: #e6eef3; --muted: #9fb3c2; --line: #2a3a46; --bg: #0f1820; --panel: #16232d;
+            --accent: #2cc2ad; --accent2: #6fb3e0; color-scheme: dark; }
+  .theme-toggle { position: fixed; top: 14px; right: 14px; z-index: 10; width: 40px; height: 40px; border-radius: 50%;
+                  border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-size: 1.15rem;
+                  cursor: pointer; line-height: 1; }
+  .theme-toggle:hover, .theme-toggle:focus-visible { border-color: var(--accent); }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
          font: 17px/1.6 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
@@ -40,15 +46,26 @@
   }
   .ablation .cell figcaption b { display: none; }
   video { cursor: pointer; }
+  .actions { margin-top: 18px; }
+  .button { display: inline-block; padding: 9px 18px; border-radius: 6px; background: var(--accent); color: #fff;
+            font-weight: 600; text-decoration: none; }
+  .button { display: inline-flex; align-items: center; gap: 8px; }
+  .button .icon { width: 1.3em; height: 1.3em; flex: none; }
+  .button:hover, .button:focus-visible { background: var(--accent2); }
 </style>
+<script>
+  try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 </head>
 <body>
+<button class="theme-toggle" type="button" aria-label="Switch between light and dark mode"></button>
 <main>
   <header>
-    <p class="kicker">Master thesis · supplementary videos</p>
+    <p class="kicker">Master thesis</p>
     <h1>Taxonomy-Structured Bimanual Reinforcement Learning from Human Demonstrations</h1>
     <p class="byline">David Vigneron · High Performance Humanoid Technologies Lab (H²T), Karlsruhe Institute of Technology (KIT), 2026</p>
     <p class="byline">Referee: Prof. Dr.-Ing. Tamim Asfour · Supervisors: Sebastian Rietsch, Andre Meixner</p>
+    <p class="actions"><a class="button" href="thesis.pdf" target="_blank" rel="noopener" aria-label="Thesis (PDF)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><text x="11.5" y="17.6" text-anchor="middle" font-size="6.4" font-weight="700" font-family="Helvetica, Arial, sans-serif" fill="currentColor">PDF</text></svg>Thesis</a></p>
   </header>
 
   <section>
@@ -114,6 +131,21 @@
 
 </main>
 <script>
+// light/dark toggle: overrides the system setting, remembered in localStorage
+(function () {
+  const root = document.documentElement, btn = document.querySelector(".theme-toggle");
+  const mq = window.matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : mq.matches;
+  const render = () => { btn.textContent = isDark() ? "\u2600" : "\u263E";
+                         btn.title = isDark() ? "Light mode" : "Dark mode"; };
+  btn.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+    render();
+  });
+  mq.addEventListener("change", render);
+  render();
+})();
 // play only the videos on screen (phones decode few videos at once); tap toggles play/pause
 (function () {
   const videos = document.querySelectorAll("video");
