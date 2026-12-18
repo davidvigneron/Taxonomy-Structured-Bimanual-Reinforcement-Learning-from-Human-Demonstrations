@@ -46,6 +46,11 @@
   }
   .ablation .cell figcaption b { display: none; }
   video { cursor: pointer; }
+  .more-toggle { background: none; border: 0; padding: 0; margin: 0 0 12px; font: inherit; font-weight: 600;
+                 color: var(--accent); cursor: pointer; }
+  .more-toggle::after { content: " \25B4"; }
+  .more-toggle[aria-expanded="false"]::after { content: " \25BE"; }
+  .collapsed .abstract-rest { display: none; }
   .actions { margin-top: 18px; }
   .button { display: inline-block; padding: 9px 18px; border-radius: 6px; background: var(--accent); color: #fff;
             font-weight: 600; text-decoration: none; }
@@ -70,7 +75,12 @@
 
   <section>
     <h2>Abstract</h2>
-    <p>Recordings of humans are a scalable source of demonstrations for bimanual manipulation, but a robot cannot execute them directly, and learning them with reinforcement learning is hard because the policy has to control two arms at once. Existing methods structure the bimanual action space with one structure for a whole task, although the coordination of the hands can change within a task. This thesis uses the bimanual manipulation taxonomy to switch the action space of the policy within a task. Depending on the bimanual category of the current demonstration frame, the policy controls each arm independently, moves both hands symmetrically about their midpoint, or moves the dominant hand in the frame of the other one; a dual-arm controller executes all three. The policy moves the objects along trajectories that movement primitives generate from a single human demonstration for randomized start states, and a gate advances the demonstration only while the objects follow it. We evaluate the approach on a stirring and a scooping task. In simulation, the switching action space makes the intended motion easier to learn. When stirring, it holds the bowl still, while per-arm control moves the bowl along with the whisk. The heads of the utensils are what acts in the task, and a small turn at the handle moves them far; a gate that checks the heads instead of the handles therefore keeps them on their demonstrated paths. Policies trained in simulation transferred to the real humanoid robot ARMAR-6, succeeding in six of six stirring and five of six scooping runs.</p>
+    <p>In programming by demonstration, robots learn new skills from humans. Because of the embodiment gap, however, a robot cannot simply replay a human's motion. Reinforcement learning in simulation can bridge this gap by rewarding the robot for moving the objects as in the demonstration instead of copying the human's hands. For bimanual tasks, the learned policy cannot simply be split into two independent single-arm policies: the hands are coordinated, and their coordination changes within a task. Existing methods impose one structure on the bimanual action space for a whole task. To learn bimanual tasks from a single human demonstration while preserving how the hands are coordinated, this thesis instead uses the bimanual manipulation taxonomy of Krebs and Asfour to switch the action space of the policy within a task.<span class="abstract-rest"> Depending on the bimanual category at the current point of the demonstration, the policy controls each arm independently, moves both hands symmetrically about their midpoint, or moves the dominant hand in the frame of the other hand.</span></p>
+    <div class="abstract-rest">
+      <p>The policy learns from a single demonstration, which shows the task for only one placement of the objects. To train it from varied start states, movement primitives learned from the demonstration adapt the object trajectories to randomized start states. In reinforcement learning, the demonstration is usually played on a fixed clock, so a policy that falls behind cannot recover. Here, a gate in the environment pauses the demonstration whenever an object moves beyond a threshold from its demonstrated pose, and lets it continue once the policy has caught up. The gate thereby carries the phase stopping of movement primitives over to reinforcement learning. Two gates are compared: one on the pose of each object, and one on keypoints on the part of the object that acts in the task.</p>
+      <p>This thesis evaluates the approach on a stirring and a scooping task. In simulation on ARMAR-7, the switching action space is compared with per-arm control, which controls each arm independently throughout, and both are trained with each gate. The comparison measures how often and how fast the policies finish the task, how smoothly they move, and how their hands move relative to each other compared with the demonstration. Policies trained for ARMAR-6 are then run on the real robot. When stirring, the policy with the switching action space holds the bowl still and stirs in it, as the human did, and finishes faster and moves more smoothly than per-arm control. Per-arm control, in contrast, moves the bowl along with the whisk, clearly with the pose gate and slightly with the keypoint gate. When scooping, the action space makes little difference, but the gate does. The pose gate measures the distance at the handle of a utensil and lets the head drift, while the keypoint gate keeps the head on its demonstrated path. On the real ARMAR-6, with perceived object poses, policies with the switching action space and the keypoint gate succeeded in six of six stirring and five of six scooping runs; in the failed run, the robot missed the spoon when grasping it. Overall, the results suggest that switching the action space with the taxonomy helps where the reward alone does not determine how the hands are coordinated. The results also show that the gate should measure the distance at the part of an object that acts in the task, such as the head of a utensil, since that part determines whether the task succeeds.</p>
+    </div>
+    <button class="more-toggle" type="button" aria-expanded="true" hidden>Show less</button>
   </section>
 
   <section>
@@ -131,6 +141,14 @@
 
 </main>
 <script>
+// abstract: collapsed to its first sentences; without JS the whole abstract shows
+(function () {
+  const btn = document.querySelector(".more-toggle"), sec = btn.closest("section");
+  const set = open => { sec.classList.toggle("collapsed", !open); btn.setAttribute("aria-expanded", open);
+                        btn.textContent = open ? "Show less" : "Show more"; };
+  btn.hidden = false; set(false);
+  btn.addEventListener("click", () => set(sec.classList.contains("collapsed")));
+})();
 // light/dark toggle: overrides the system setting, remembered in localStorage
 (function () {
   const root = document.documentElement, btn = document.querySelector(".theme-toggle");
